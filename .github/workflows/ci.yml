@@ -1,0 +1,30 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Build backend image
+        run: docker build ./banking-backend -t banking-backend
+
+      - name: Build frontend image
+        run: docker build ./studentportfolio -t student-portfolio
+
+      - name: Run docker compose
+        run: docker compose up -d --build
+
+      - name: Check running containers
+        run: docker ps
